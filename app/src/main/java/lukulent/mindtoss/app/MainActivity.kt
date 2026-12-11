@@ -37,6 +37,8 @@ import lukulent.mindtoss.app.update.isNewerVersion
 
 class MainActivity : ComponentActivity() {
 
+    private var returnToMain by mutableStateOf(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -85,6 +87,13 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                LaunchedEffect(returnToMain) {
+                    if (returnToMain) {
+                        navController.popBackStack("main", inclusive = false)
+                        returnToMain = false
+                    }
+                }
+
                 updateInfo?.let { release ->
                     AlertDialog(
                         onDismissRequest = { updateInfo = null },
@@ -125,6 +134,7 @@ class MainActivity : ComponentActivity() {
         val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
         val sharedSubject = intent.getStringExtra(Intent.EXTRA_SUBJECT)
 
+        returnToMain = true
         val settingsRepo = SettingsRepository(applicationContext)
         lifecycleScope.launch {
             val shouldFetchTitle = settingsRepo.fetchTitle.first()

@@ -66,7 +66,7 @@ MindToss registers as an Android share target for `text/plain` content. This mea
 
 When you share content:
 
-1. MindToss opens with the shared text pre-filled in the draft field
+1. MindToss returns to the message screen with the shared text added to the draft
 2. You can edit it before sending, or just hit send immediately
 
 ### Smart Link Handling
